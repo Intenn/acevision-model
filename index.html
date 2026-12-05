@@ -96,12 +96,12 @@ tr:last-child td{border-bottom:0}
   <header class="titleblock">
     <div class="name">
       <h1>AceVision Fırlatıcı</h1>
-      <div class="sub">Pan: Ø25 mil + 2x 6005 rulman, 120/16 iç dişli · Tilt: kafa arka alt köşeden menteşeli, iki yanda sabit motorlu dikey T8 vida ve kayar mafsal · Kafa: kare sigma çerçeve, her şey içinde</div>
+      <div class="sub">Pan: Ø25 mil + 2x 6005 rulman, 120/16 iç dişli · Tilt: kafa arka alt köşeden menteşeli, kafanın iki yan bölmesinde NEMA 17 + T8 vidalı aktüatör · Kafa: kare sigma çerçeve, her şey içinde · Besleme: üstte döner diskli katlanır hazne, dikey top kolonu, tek servolu itici</div>
     </div>
     <div class="meta">
       <span>Proje</span><span>MMÜ 495 · Grup 14</span>
       <span>Birim</span><span>mm, derece</span>
-      <span>Revizyon</span><span>D · Ön tasarım</span>
+      <span>Revizyon</span><span>E · Ön tasarım</span>
     </div>
   </header>
 
@@ -132,7 +132,7 @@ tr:last-child td{border-bottom:0}
           <div class="ctrl">
             <label for="tilt">Tilt (yükseliş) <output id="tiltOut">15°</output></label>
             <input type="range" id="tilt" min="0" max="50" step="0.5" value="0">
-            <small>0–50°, somunlar vidada yukarı çıkar, mafsal blokları alt profilde öne kayar</small>
+            <small>0–50°, kafanın içindeki iki aktüatör uzar, kafayı platformdaki mafsaldan iter</small>
           </div>
           <div class="ctrl">
             <label for="speed">Top hızı <output id="speedOut">22 m/s</output></label>
@@ -151,8 +151,8 @@ tr:last-child td{border-bottom:0}
         <h2>Anlık değerler</h2>
         <table>
           <tbody>
-            <tr><td>Somun yolu (0°'den)</td><td id="rL">–</td></tr>
-            <tr><td>Mafsal bloğu menteşeden uzaklık (profil boyunca)</td><td id="rR">–</td></tr>
+            <tr><td>Aktüatör uzaması (0°'den)</td><td id="rL">–</td></tr>
+            <tr><td>Kaldıraç kolu (menteşeden aktüatör eksenine)</td><td id="rR">–</td></tr>
             <tr><td>Tilt motorları adım (2x, T8x8, 1/4)</td><td id="rTs">–</td></tr>
             <tr><td>Pan motoru adım (1:7,5, 1/8)</td><td id="rPs">–</td></tr>
             <tr><td>Namlu yüksekliği</td><td id="rH">–</td></tr>
@@ -166,7 +166,7 @@ tr:last-child td{border-bottom:0}
       <section class="box">
         <h2>Parçalar</h2>
         <ul class="parts" id="parts"></ul>
-        <div class="note">Vidalar dikey ve menteşenin 150 mm önünde, kaldıraç kolu her açıda 150 mm. Kafanın ağırlık merkezi yaklaşık 44°'de menteşenin üstünden geçer, yük yönü orada döner; anti-backlash somun bu yüzden gerekli. İki tilt motoru aynı STEP/DIR sinyaliyle birlikte sürülür. Ölçüler konuştuğumuz değerlerden; kesin tasarım değil.</div>
+        <div class="note">Tilt aktüatörleri kafanın iki yan bölmesinde, sigma çerçevenin içinde: üst ucu kafaya, alt ucu platformdaki mafsala bağlı, ikisi de menteşenin 150 mm önünde. 0°'de dikey, kaldıraç kolu 150 mm; 50°'de 108 mm. 0°'den 50°'ye her aktüatör 117 mm uzar. Bölmeler için kafa çerçevesi 320 mm'den 452 mm'ye genişledi (gövde kadar); yan kuleler ve kanatlar kalktı. Kafanın üstünde iç boyuna profil ve hazne dikmesi yok: hazne, ön ve arka enine profillere oturan 20x20 sigma ızgaraya (iki boyuna, üç enine) ve üstündeki 3 mm taban plakasına basar; disk motoru ızgaranın orta enine profiline asılı. Aktüatör dikmeleri üst mafsal piminde biter. Kafanın ağırlık merkezi yaklaşık 44°'de menteşenin üstünden geçer, yük yönü orada döner; anti-backlash somun bu yüzden gerekli. Hazne doluyken ağırlık merkezi yükselir ve bu açı düşer; vida yükü dolu ve boş hazne için iki yönde yeniden hesaplanmalı. Besleme 0–50° için: kolondaki top iticinin önüne oturur, son 85 mm'yi itici ile gider, yerçekimine bırakılmaz. Kolonda hep tek top bekler; üstünde top olmadığı için hazır top hiçbir şeye takılmaz. Haznenin tabanı 4 cepli döner disk: her atıştan sonra tam bir cep (90°) döner ve kolona tek top bırakır; atış yoksa dönmez, kolona fazladan top gelmez. Deliğin tam üstünde ±30°'lik kapaklı fırça var: cepteki top kılların 5 mm altından geçer, üst üste gelen toplar kapağın girişinde sıyrılır ya da kapağın üstünde kalır, böylece delikten aynı anda iki top inmez ve düşen topun üstüne yığın binmez. Diski NEMA 17 step motor 3:1 GT2 kayışla çevirir: 45° ileri, cep deliğin üstünde 0,15 s bekler, 65° ileri, 20° geri; geri dönüş yığını karıştırır ve delikte yarım kalan topu kurtarır. Top cepten 210 mm düşer, kolonun altındaki hafif fırça onu frenler, zıplamadan oturur. Atış aralığı en az yaklaşık 1,2 s. İticinin önünde top yoksa itici çalışmaz, disk bir cep daha döner. İtici limit switch'e zamanında dönmezse bir kez geri çekilip yeniden denenir, olmazsa makine durur. İki tilt motoru aynı STEP/DIR sinyaliyle birlikte sürülür. Ölçüler konuştuğumuz değerlerden; kesin tasarım değil.</div>
       </section>
     </aside>
   </div>
@@ -1279,7 +1279,8 @@ const M = {
   abs: std(0x394047,.1,.7), panel: std(0x2c3238,.15,.6), red: std(0xc4302a,.1,.5), brass: std(0xc8a24a,.7,.35),
   screw: std(0xb4bbc1,.85,.28), ball: std(0xcfe43a,0,.85), iron: std(0x4d555c,.5,.5),
   smoke: std(0x1c2228,.1,.15,{transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide}),
-  acrylic: std(0x9fd0f5,.0,.1,{transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide})
+  acrylic: std(0x9fd0f5,.0,.1,{transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}),
+  hopper: std(0x3a4652,0,.08,{transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide})
 };
 const edgeMat = new THREE.LineBasicMaterial({color:0x1d262e,transparent:true,opacity:.38});
 const pickables = [];
@@ -1344,13 +1345,14 @@ function pinion(){
 }
 
 /* ---------- geometry constants (mm) ---------- */
-/* Kafa arka alt köşesinden menteşeli; dikey vidalar kafanın iki yanında */
+/* Kafa arka alt köşesinden menteşeli; tilt aktüatörleri kafanın iki yan bölmesinde, sigma çerçevenin içinde */
 const PIV = new THREE.Vector3(0,204,-120);   // tilt pivot (rear-bottom of head) in pan frame
-const D_ARM = 150;                          // pivot -> screw, horizontal
+const D_ARM = 150;                          // menteşe -> aktüatör mafsalları, yatay (0°'de)
 const Y0 = 14;                              // bottom member centerline above pivot (head local)
-const HX = 150;                             // head side member centerline
-const SCREW_X = 190, SCREW_Z = PIV.z + D_ARM;
-const MOTOR_FACE_Y = 445, KP_Y = 190;
+const HX = 150;                             // iç yan profil ekseni (flywheel bölmesi)
+const HXO = 216;                            // dış yan profil ekseni; iç ve dış profil arasında 46 mm aktüatör bölmesi
+/* aktüatör: üst mafsal kafada (yerel y=top, z=D_ARM), alt mafsal platformda (menteşeye göre y=q, z=D_ARM) */
+const ACT = {x:(HX+HXO)/2, top:240, q:-10, rod:200};
 const H_T = 314, H_F = 294;                 // head outer top / front (local)
 const BALL_Y = 160, MUZZLE_Z = H_F+2;
 
@@ -1375,7 +1377,7 @@ const basePlate = mk(Box(440,8,340),M.plate,'Üst plaka, 8 mm alüminyum',base,0
 mk(Box(360,4,280),M.abs,'Alt plaka',base,0,22,0);
 mk(Box(160,125,170),M.batt,'Akü 12 V (kuru ya da LiFePO4)',base,-100,86.5,-10);
 [-130,-70].forEach(x=>mk(CylY(6,10),M.red,'Akü kutup başı',base,x,154,-60));
-mk(Box(140,70,170),M.abs,'Elektronik kutusu: ESP32, 4x TB6600, 2x BTS7960, LM2596, 74HCT541',base,110,59,-10);
+mk(Box(140,70,170),M.abs,'Elektronik kutusu: ESP32, 4x TB6600 (pan, 2 tilt, hazne diski), 2x BTS7960, LM2596, 6 V servo BEC, 74HCT541',base,110,59,-10);
 const legacy = [mk(Box(46,46,10),M.abs,'Akü şalteri + 30 A sigorta',base,150,100,165), mk(CylZ(13,22),M.red,'Akü şalteri (acil kesme)',base,150,100,178)];
 /* pan bearing: housing with two 6005-2RS, Ø25 tube shaft */
 const PIN_OFF = 52;  // 120T ring (r60) - 16T pinion (r8)
@@ -1405,7 +1407,7 @@ mk(annulus(25,12.5,6),M.bright,'Mil flanşı, platforma cıvatalı',pan,0,166,0)
 mk(ringGear(120,70,6),M.petg,'İç dişli halka 120 diş, modül 1, PETG (platform altına cıvatalı)',pan,0,166,0);
 
 /* rear-bottom hinge */
-/* rear hinge: two KP08 bearing blocks on spacers, outside the head; Ø8 shaft through head lugs */
+/* rear hinge: two KP08 bearing blocks on spacers, in the head's side bays (open at the rear bottom); Ø8 shaft through head lugs */
 const HINGE_X = HX+30;
 [-1,1].forEach(s=>{
   const x = s*HINGE_X;
@@ -1417,47 +1419,50 @@ const HINGE_X = HX+30;
 mk(CylX(4,2*HINGE_X+30,24),M.screw,'Arka menteşe mili Ø8, kafayla birlikte döner',pan,0,PIV.y,PIV.z);
 mk(Box(12,6,18),M.motor,'Tilt limit switch (0° dayama)',pan,-60,177,40);
 
-/* side towers: fixed motor on top, vertical screw, KP08 at bottom */
-const nuts = [];
+/* tilt aktüatörlerinin alt mafsalı: platforma cıvatalı çatal braket, menteşenin 150 mm önünde, kafanın yan bölmesinin altında */
 [-1,1].forEach(s=>{
-  const x = s*SCREW_X;
-  mk(Box(20,316,20),M.alu,'Tilt kulesi, sigma 20x20',pan,x,174+158,SCREW_Z+32);
-  mk(Box(48,6,62),M.steel,'Tilt motoru braketi (sabit)',pan,x,MOTOR_FACE_Y-3,SCREW_Z+12);
-  mk(Box(42,40,42),M.motor,'Tilt motoru NEMA 17, sabit, aşağı bakar (TB6600)',pan,x,MOTOR_FACE_Y+20,SCREW_Z);
-  mk(Box(43,6,43),M.cap,'Tilt motoru NEMA 17, sabit, aşağı bakar (TB6600)',pan,x,MOTOR_FACE_Y+3,SCREW_Z);
-  mk(CylY(9,22),M.hub,'Esnek kaplin 5x8',pan,x,MOTOR_FACE_Y-17,SCREW_Z);
-  const sl = (MOTOR_FACE_Y-28)-(KP_Y-8);
-  mk(CylY(4,sl,16),M.screw,'T8x8 trapez vida, dikey',pan,x,KP_Y-8+sl/2,SCREW_Z);
-  mk(Box(29,13,55),M.iron,'KP08 rulmanlı yatak (vida alt ucu)',pan,x,180,SCREW_Z);
-  mk(CylY(12,15),M.cap,'KP08 rulmanlı yatak (vida alt ucu)',pan,x,KP_Y,SCREW_Z);
-  const n = new THREE.Group(); pan.add(n); n.position.set(x,300,SCREW_Z);
-  mk(Box(24,28,24),M.petg,'Somun bloğu (PETG), vida üzerinde yukarı aşağı gider',n);
-  mk(CylY(11,5),M.brass,'T8 anti-backlash somun',n,0,-16,0);
-  mk(CylX(4,16),M.steel,'Mafsal pimi Ø8 + F688 rulman',n,-s*16,0,0);
-  nuts.push(n);
+  const x=s*ACT.x, y=PIV.y+ACT.q, z=PIV.z+D_ARM, AB='Tilt aktüatörü: alt mafsal braketi (çelik, platforma cıvatalı)';
+  mk(Box(34,y-174-8,40),M.steel,AB,pan,x,(174+y-8)/2,z);
+  [-1,1].forEach(k=>mk(Box(4,18,20),M.steel,AB,pan,x+k*9,y-1,z));
+  mk(CylX(4,26),M.screw,'Tilt aktüatörü: alt mafsal pimi Ø8',pan,x,y,z);
 });
 
 /* ---------- tilt group (head), origin = pivot ---------- */
 const tilt = new THREE.Group(); tilt.position.copy(PIV); pan.add(tilt);
 const P_HEAD = 'Sigma profil 20x20, kare kafa çerçevesi';
 const yB = Y0, yT = H_T-10, zB = 14, zF = H_F-10;
-[yB,yT].forEach(y=>[zB,zF].forEach(z=>mk(Box(2*HX-20,20,20),M.alu,P_HEAD,tilt,0,y,z)));
-[-HX,HX].forEach(x=>[zB,zF].forEach(z=>mk(Box(20,yT-yB-20,20),M.alu,P_HEAD,tilt,x,(yB+yT)/2,z)));
-[-HX,HX].forEach(x=>[yB,yT].forEach(y=>mk(Box(20,20,H_F-4),M.alu,P_HEAD,tilt,x,y,(H_F+4)/2)));
+/* enine profiller dış yan profillere kadar uzanır; yalnız alt-arka profil iç bölmede kalır, yan bölmelerde menteşe yatakları var */
+[yB,yT].forEach(y=>[zB,zF].forEach(z=>mk(Box(2*(y===yB&&z===zB?HX:HXO)-20,20,20),M.alu,P_HEAD,tilt,0,y,z)));
+[-HX,HX,-HXO,HXO].forEach(x=>[zB,zF].forEach(z=>mk(Box(20,yT-yB-20,20),M.alu,P_HEAD,tilt,x,(yB+yT)/2,z)));
+/* boyuna profiller: dış yanlarda altta ve üstte, iç bölme duvarında yalnız altta (üstte hazne ızgarası taşır) */
+[-HXO,HXO].forEach(x=>[yB,yT].forEach(y=>mk(Box(20,20,H_F-4),M.alu,P_HEAD,tilt,x,y,(H_F+4)/2)));
+[-HX,HX].forEach(x=>mk(Box(20,20,H_F-4),M.alu,P_HEAD,tilt,x,yB,(H_F+4)/2));
+/* aktüatör bölmesinin iki yanında dikmeler: alt boyuna profilden üst mafsal pimine kadar, pimin üstünde biter */
+const ACT_POST = ACT.top+12;
+[-HX,HX,-HXO,HXO].forEach(x=>mk(Box(20,ACT_POST-yB-10,20),M.alu,'Sigma profil 20x20, aktüatör üst mafsal dikmesi',tilt,x,(ACT_POST+yB+10)/2,D_ARM));
 [-1,1].forEach(s=>{
   mk(Box(6,34,46),M.steel,'Arka menteşe kulağı (kafaya cıvatalı)',tilt,s*(HX+13),8,14);
   mk(CylX(13,6,32),M.steel,'Arka menteşe kulağı (kafaya cıvatalı)',tilt,s*(HX+13),0,0);
 });
 
-const sliders = [];
+/* tilt aktüatörleri, kafanın yan bölmelerinde: NEMA 17 + T8x8 vida + anti-backlash somun, somun krom mili iter.
+   Üst mafsal iki dikme arasındaki pimde (kafada), alt mafsal platformdaki çatalda. 0°'de dikey; kafa kalkarken
+   aktüatör 250 mm'den 367 mm'ye uzar ve bölmenin içinde en fazla ~10° arkaya yatar. Mil bölmenin açık tabanından çıkar. */
+const acts = [];
 [-1,1].forEach(s=>{
-  const sg = new THREE.Group(); tilt.add(sg); sg.position.set(s*(HX+15),Y0,D_ARM);
-  mk(Box(10,30,46),M.petg,'Kayar mafsal bloğu, alt profilin kanalında kayar',sg);
-  mk(CylX(9,7),M.cap,'F688 rulman (mafsal)',sg,s*7,0,0);
-  sliders.push(sg);
+  const g = new THREE.Group(); g.position.set(s*ACT.x,ACT.top,D_ARM); tilt.add(g);
+  mk(CylX(4,HXO-HX-20),M.screw,'Tilt aktüatörü: üst mafsal pimi Ø8 (iki dikme arasında)',g,0,0,0);
+  mk(Box(30,20,34),M.petg,'Tilt aktüatörü: üst mafsal bloğu (PETG), pimde döner',g,0,0,0);
+  mk(Box(43,6,43),M.cap,'Tilt motoru NEMA 17 (TB6600), aktüatörün üstünde, kafayla döner',g,0,13,0);
+  mk(Box(42,40,42),M.motor,'Tilt motoru NEMA 17 (TB6600), aktüatörün üstünde, kafayla döner',g,0,36,0);
+  mk(Box(30,200,30),M.alu,'Tilt aktüatörü: gövde, 30x30 alüminyum kare boru; içinde T8x8 vida ve anti-backlash somun',g,0,-110,0);
+  const rod = new THREE.Group(); g.add(rod);
+  mk(CylY(8,ACT.rod,20),M.bright,'Tilt aktüatörü: krom mil Ø16, somuna bağlı, gövdeden çıkar',rod,0,ACT.rod/2,0);
+  mk(CylX(9,12,20),M.bright,'Tilt aktüatörü: krom mil Ø16, alt göz (F688 rulmanlı)',rod,0,0,0);
+  acts.push({g,rod});
 });
 
-[-1,1].forEach(s=>mk(Box(3,yT-34,H_F-40),M.smoke,'Kafa yan paneli (füme akrilik)',tilt,s*(HX+11.5),(yT+34)/2,H_F/2));
+[-1,1].forEach(s=>mk(Box(3,yT-34,H_F-40),M.smoke,'Kafa yan paneli (füme akrilik)',tilt,s*(HXO+11.5),(yT+34)/2,H_F/2));
 /* wheel carrier plates inside the frame */
 [-1,1].forEach(s=>mk(Box(6,yT-yB-20,150),M.plate,'Flywheel taşıyıcı plaka, 6 mm',tilt,s*(HX-13),(yB+yT)/2,205));
 
@@ -1482,15 +1487,230 @@ const wheels = [];
   mk(CylX(15,6,32),M.cap,'775 DC motor, çerçeve içinde (BTS7960)',tilt,96,y,205);
 });
 
-/* ball channel, magazine, feeder (all inside the frame) */
-mk(Box(72,4,140),M.plate,'Top kanalı',tilt,0,BALL_Y-36,85);
-[-37,37].forEach(x=>mk(Box(4,22,140),M.plate,'Top kanalı kenarı',tilt,x,BALL_Y-25,85));
-mk(CylY(38,140,36,true),M.acrylic,'Top magazini (akrilik boru Ø76)',tilt,0,BALL_Y+35+70,70);
-mk(annulus(44,37,6),M.panel,'Magazin ağzı',tilt,0,BALL_Y+35+140+6,70);
-[BALL_Y,BALL_Y+68,BALL_Y+136].forEach(y=>mk(new THREE.SphereGeometry(33.5,32,20),M.ball,'Tenis topu Ø67',tilt,0,y,70));
-mk(Box(40,42,42),M.motor,'Besleme motoru NEMA 17, çerçeve içinde (TB6600)',tilt,-80,BALL_Y,70);
-mk(CylX(3,40),M.steel,'Besleme motoru mili',tilt,-48,BALL_Y,70);
-mk(CylX(26,6,6),M.petg,'Besleme çarkı (yıldız)',tilt,-42,BALL_Y,70);
+/* ---------- besleme: katlanır hazne -> dikey top kolonu -> tek servolu itici, hepsi kafayla birlikte eğilir ----------
+   Hazne çıkışının altında şeffaf kolon var ama içinde hep tek top bekler: top kanal tabanına, itici bloğun ön yüzüne oturur,
+   üstünde başka top olmadığı için hiçbir şeye takılmaz. Kolon depo değil, cepten düşen topun yoludur.
+   Servo bloğu ileri sürer: ön yüz topu tekerlere iter, blok üstü kolonun ağzını kapatır. Top çıkınca disk bir cep döner, yeni top düşer.
+   Çevrim: it -> geri çek -> 0,2 s bekle. Kolon kafaya göre dik: 50°'de 40°'lik yokuş olur, top yine iner ve bloğa yaslanır.
+   Sıkışmaya karşı: kolon içi 76x76 (ITF topu 65,4–68,6 mm, keçe kabarır), blok kolon arka duvarının 4 mm gerisine çekilir,
+   bloğun ön üst kenarı R6, kolon ön duvarının alt ağzı 45° açılır, kolonun altında düşen topu frenleyen hafif fırça. */
+const COL = {zR:72, zF:148, xI:38, top:334};  // kolon iç ölçüsü 76x76; üstü hazne ızgarasının üst yüzü
+const BALL_REST_Z = (COL.zR+COL.zF)/2;        // 110: kolondaki toplar ve cepteki alt top (merkez)
+const FACE0 = COL.zR-4;                       // blok geride: ön yüzü kolon arka duvarının 4 mm gerisinde
+const STROKE = 186.5-33.5-FACE0;              // 85: top merkezi 186,5'e kadar itilir (tekerlere ilk temas 179,5)
+const FREE = BALL_REST_Z-33.5-FACE0;          // 8,5: blok ilk 8,5 mm'yi boşta gelir, sonra topu alır
+const BLOCK_TOP = BALL_Y+33;                  // blok üstü = topun üst hizası, sıradaki top bunun üstünde bekler
+const ARM = {r:55, x:17, y:72, z:FACE0-32+STROKE/2};   // servo mili; 55 mm kol ±50,6° salınır
+const ballGeo = new THREE.SphereGeometry(33.5,28,18);
+
+/* kanal tabanı (servo kulağı için ortada yarık) ve bloğun arkadaki kızak duvarları */
+mk(Box(42,4,174),M.plate,'Top kanalı tabanı (kızak yolu)',tilt,-15,BALL_Y-36,89);
+mk(Box(16,4,174),M.plate,'Top kanalı tabanı (kızak yolu)',tilt,28,BALL_Y-36,89);
+[-1,1].forEach(s=>mk(Box(3,70,COL.zR-4),M.plate,'İtici kızak duvarı',tilt,s*35.5,BALL_Y+1,(COL.zR+4)/2));
+[-1,1].forEach(s=>mk(Box(4,22,25),M.plate,'Top kanalı kenarı',tilt,s*(COL.xI+2),BALL_Y-25,163.5));
+/* kolon: yan duvarlar tabana iner; arka duvar blok üstünden, ön duvar topun üstünden başlar */
+const COL_NAME = 'Top kolonu (şeffaf polikarbonat), iç 76x76 mm; içinde tek top bekler, üstü düşme yolu';
+[-1,1].forEach(s=>mk(Box(3,COL.top-(BALL_Y-34),COL.zF-COL.zR+6),M.acrylic,COL_NAME,tilt,
+  s*(COL.xI+1.5),(COL.top+BALL_Y-34)/2,(COL.zR+COL.zF)/2));
+mk(Box(2*COL.xI+6,COL.top-(BLOCK_TOP+3),3),M.acrylic,COL_NAME,tilt,0,(COL.top+BLOCK_TOP+3)/2,COL.zR-1.5);
+const FL = {y:BALL_Y+49, d:12};               // ön duvarın alt ağzı: son 12 mm 45° öne açılır
+mk(Box(2*COL.xI+6,COL.top-FL.y,3),M.acrylic,COL_NAME,tilt,0,(COL.top+FL.y)/2,COL.zF+1.5);
+/* kolon fırçası: yan duvarların yarığından içeri 6 mm uzanan kıl şerit, topa iki yandan 1,5 mm değer;
+   cepten 215 mm düşen top frenlenir, zıplamadan oturur. Bloğun üstünde kalır, bloğa değmez. */
+[-1,1].forEach(s=>mk(Box(6,60,60),M.rubber,'Kolon fırçası (naylon kıl): düşen topu iki yandan hafifçe frenler, top zıplamadan oturur',tilt,
+  s*(COL.xI-3),BALL_Y+75,BALL_REST_Z));
+mk(Box(2*COL.xI+6,3,FL.d*Math.SQRT2),M.acrylic,'Kolon ön duvarının alt ağzı: 45° öne açılır, sıradaki top kenara takılmaz',tilt,
+  0,FL.y-FL.d/2+1.06,COL.zF+FL.d/2+1.06).rotation.x = Math.PI/4;
+
+/* itici blok: ön yüzü topu iter, üstü kolonu kapatır; ön üst kenarı R6, sıradaki topun altına kayıp onu kaldırır */
+const slide = new THREE.Group(); tilt.add(slide);
+const blockGeo = (function(){
+  const s=new THREE.Shape(), h=(BLOCK_TOP-(BALL_Y-32))/2, r=6;
+  s.moveTo(-32,-h); s.lineTo(32,-h); s.lineTo(32,h-r); s.absarc(32-r,h-r,r,0,Math.PI/2,false); s.lineTo(-32,h); s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:66,bevelEnabled:false,curveSegments:10});
+  g.rotateY(-Math.PI/2); g.translate(33,0,0); return g;
+})();
+mk(blockGeo,M.petg,'İtici blok (PETG): ön yüzü topu iter, üstü sıradaki topu tutar, ön üst kenarı R6',slide,0,(BLOCK_TOP+BALL_Y-32)/2,FACE0-32);
+mk(Box(4,34,16),M.petg,'Yarıklı sürücü kulağı (servo pimi bu yarıkta kayar)',slide,10,BALL_Y-49,FACE0-32);
+/* servo: kanalın altında, kolu ±50,6° döner; kol ucundaki pim kulağın yarığında aşağı yukarı kayar */
+mk(Box(38,20,40),M.motor,'İtici servosu MG996R (6 V)',tilt,41,ARM.y,ARM.z+10);
+mk(Box(3,20,54),M.motor,'İtici servosu MG996R (6 V)',tilt,23.5,ARM.y,ARM.z+10);
+const armG = new THREE.Group(); armG.position.set(ARM.x,ARM.y,ARM.z); tilt.add(armG);
+mk(CylX(7,6,20),M.steel,'Servo kolu (alüminyum, 55 mm)',armG,0,0,0);
+mk(Box(4,ARM.r+8,10),M.steel,'Servo kolu (alüminyum, 55 mm)',armG,0,ARM.r/2,0);
+mk(CylX(2.5,11,12),M.screw,'Kol pimi Ø5 + rulman',armG,-5,ARM.r,0);
+mk(Box(2*HX-20,20,20),M.alu,'Sigma profil 20x20, servo traversi',tilt,0,yB,99);
+mk(Box(4,64,50),M.plate,'Servo braketi (alüminyum L), traverse cıvatalı',tilt,62,56,ARM.z+10);
+mk(Box(10,6,8),M.motor,'İtici geri limit switch: blok geri gelmezse sıkışma sayılır',tilt,-20,BALL_Y-31,0);
+/* IR sensör kolonun sağ duvarının dışında: iticinin önünde top yoksa itici çalışmaz, disk bir cep daha döner */
+mk(Box(5,12,20),M.motor,'IR sensör (TCRT5000): iticinin önünde top var mı',tilt,COL.xI+8,BALL_Y,BALL_REST_Z);
+
+/* yaylı dil: 0° iken alttaki topun kendi kendine tekerlere kaçmasını önler */
+const detG = new THREE.Group(); detG.position.set(0,BALL_Y-34,154); tilt.add(detG);
+mk(Box(28,10,1.2),M.steel,'Yaylı tutma dili: 0° iken topun kendi kendine kaçmasını önler',detG,0,5,0);
+/* kolondaki top: hep en fazla bir tane */
+const COL_MAX = 1;
+const colBalls = [0].map(i=>mk(ballGeo,M.ball,'Tenis topu Ø67',tilt,0,BALL_Y+67*i,BALL_REST_Z));
+
+/* katlanır hazne, döner diskli: kafa çerçevesinin üstünde 20x20 sigma ızgara, onun üstünde 3 mm sabit taban plakası (kolonun üstünde tek Ø78 delik, 45° havşalı),
+   üstünde 4 cepli disk ve ortasında koni, diskin çevresinde kısa silindir duvar, onun üstünde kare çerçeveye açılan yaka ve
+   içe katlanan duvarlar. Cepler kenara yakın: duvara yaslanan top cep çemberinden 12,5 mm içeride, cebe düşer.
+   Deliğin tam üstünde kapaklı fırça var (±30°): cepteki top kılların 5 mm altından geçer, üstüne binen ya da üst üste gelen
+   toplar kapağın girişinde tutulur ya da kapağın üstünde kalır; delikten aynı anda iki top inemez.
+   Disk sensörsüz ileri-geri döner (ileri 110°, geri 20°); kolon dolunca durur. 50°'de disk arkaya eğilir, toplar deliğin tarafında toplanır. */
+const HOP = {y0:COL.top+3, rim:430, hw:124, xW:129, zC:165};
+HOP.zR = HOP.zC-HOP.xW; HOP.zF = HOP.zC+HOP.xW;
+const DISC = {r:110, t:16, rh:66, hole:38, cyl:112, cone:28, pockets:[45,135,225,315].map(a=>a*Math.PI/180)};
+DISC.zc = BALL_REST_Z+DISC.rh;                // 176: disk merkezi, delik tam kolonun üstünde
+DISC.top = HOP.y0+1+DISC.t;                   // 354: diskin üst yüzü
+DISC.wallTop = HOP.rim-28;                    // silindir duvarın üstü; oradan kare çerçeveye yaka açılır
+/* kapaklı fırça: deliğin üstünde ±30°; kıl uçları cepteki topun 5 mm üstünde (yb), kapağın altı yu,
+   üstü çatı gibi: kenarlarda ye, ortada (deliğin tam üstünde) yr. Katlanan duvarlara değmemek için yr çerçevenin altında. */
+const HOOD = {a:30*Math.PI/180, r0:14, yb:HOP.y0+72, yu:HOP.y0+76, ye:HOP.y0+80, yr:HOP.rim-1};
+const hoodTop = t=>HOOD.yr-(HOOD.yr-HOOD.ye)*Math.abs(t)/HOOD.a;
+const POCKET_Y = HOP.y0+33.5;                 // cepteki topun merkezi (taban plakasına oturur)
+const hopEdge = new THREE.LineBasicMaterial({color:0x1d262e,transparent:true,opacity:.55});
+const Q = (a,b,c,d) => { const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3)); g.computeVertexNormals(); return g; };
+const T3 = (a,b,c) => { const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute([...a,...b,...c],3)); g.computeVertexNormals(); return g; };
+function hopPanel(geo,parent,name){ const m=mk(geo,M.hopper,'Top haznesi: '+name,parent); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),hopEdge)); return m; }
+/* yakanın iç yüzü: alt çember (silindir, disk merkezinde) -> üst çember (kare çerçeveye teğet, hazne merkezinde) */
+const collarAt = y=>{ const t=Math.max(0,Math.min(1,(y-DISC.wallTop)/(HOP.rim-DISC.wallTop)));
+  return {zc:DISC.zc+(HOP.zC-DISC.zc)*t, r:DISC.cyl+(HOP.xW-DISC.cyl)*t}; };
+/* disk merkezinden t açısı yönünde, y yüksekliğinde duvara (silindir ya da yaka) uzaklık */
+const collarR = (t,y)=>{ const c = y<=DISC.wallTop ? {zc:DISC.zc, r:DISC.cyl} : collarAt(y), e=DISC.zc-c.zc;
+  return e*Math.cos(t)+Math.sqrt(c.r*c.r-(e*Math.sin(t))**2); };
+const discG = new THREE.Group(); discG.position.set(0,HOP.y0,DISC.zc); tilt.add(discG);
+const pocketBalls = [];
+(function(){
+  const {y0,rim,xW,zC,zR,zF} = HOP, zc=DISC.zc;
+  /* taban: kafa çerçevesinin ön ve arka enine profillerine oturan 20x20 sigma ızgara (iki boyuna, üç enine profil),
+     üstünde 3 mm alüminyum plaka. Arka enine profil kolonun arkasında, orta enine profil disk tahrikinin önünde. */
+  const GY=COL.top-10, GX=120, GZ=[48,208,284], GN='Sigma profil 20x20, hazne ızgarası (kafa çerçevesinin üstünde)';
+  [-GX,GX].forEach(x=>mk(Box(20,20,H_F-4),M.alu,GN,tilt,x,GY,(H_F+4)/2));
+  GZ.forEach(z=>mk(Box(2*GX-20,20,20),M.alu,GN,tilt,0,GY,z));
+  (function(){ const s=new THREE.Shape(), x1=GX+10, z0=GZ[0]-10-zc, z1=H_F-zc, r=8;
+    s.moveTo(-x1+r,z0); s.lineTo(x1-r,z0); s.absarc(x1-r,z0+r,r,-Math.PI/2,0,false); s.lineTo(x1,z1-r); s.absarc(x1-r,z1-r,r,0,Math.PI/2,false);
+    s.lineTo(-x1+r,z1); s.absarc(-x1+r,z1-r,r,Math.PI/2,Math.PI,false); s.lineTo(-x1,z0+r); s.absarc(-x1+r,z0+r,r,Math.PI,1.5*Math.PI,false);
+    const h=new THREE.Path(); h.absarc(0,-DISC.rh,42,0,Math.PI*2,true); s.holes.push(h);
+    const hm=new THREE.Path(); hm.absarc(0,0,5,0,Math.PI*2,true); s.holes.push(hm);   // disk mili geçişi
+    mk(flatExtrude(s,3),M.plate,'Top haznesi: taban plakası (alüminyum 3 mm, ızgaraya cıvatalı), kolonun üstünde Ø78 delik, 45° havşalı',tilt,0,y0,zc); })();
+  mk(new THREE.CylinderGeometry(42,39,3,40,1,true),M.plate,'Top haznesi: delik havşası 45°, yarım düşen topu kolona yönlendirir',tilt,0,y0-1.5,BALL_REST_Z);
+  /* döner disk: 4 cep Ø76, cep kenarları R3; ortada koni */
+  const ds = new THREE.Shape(); ds.absarc(0,0,DISC.r,0,Math.PI*2,false);
+  DISC.pockets.forEach(a=>{ const h=new THREE.Path(); h.absarc(-DISC.rh*Math.sin(a),-DISC.rh*Math.cos(a),DISC.hole,0,Math.PI*2,true); ds.holes.push(h); });
+  mk(flatExtrude(ds,DISC.t),M.panel,'Top haznesi: döner disk (POM, Ø220, 16 mm), 4 cep Ø76, cep kenarları R3',discG,0,1+DISC.t,0);
+  mk(new THREE.CylinderGeometry(0,DISC.cone,DISC.cone,36),M.panel,'Top haznesi: orta koni (diskle döner), ortada top kalmaz',discG,0,1+DISC.t+DISC.cone/2,0);
+  DISC.pockets.forEach(a=>{ const b=mk(ballGeo,M.ball,'Tenis topu Ø67',discG,-DISC.rh*Math.sin(a),33.5,-DISC.rh*Math.cos(a)); b.userData.full=true; pocketBalls.push(b); });
+  /* disk motoru: NEMA 17 step, ızgaranın orta enine profiline asılı, disk milinin 75 mm solunda (sağda 775'ler var).
+     20/60 diş GT2 kasnak, 232 mm kapalı kayış: 3:1, diskte ~1,2 N·m. Her atışta disk tam bir cep (90°) döner. */
+  const PB=y0-3, MX=-75, MN='Disk motoru: NEMA 17 step (TB6600), 3:1 GT2 kayışla; her atışta diski tam bir cep (90°) döndürür';
+  mk(Box(42,40,42),M.motor,MN,tilt,MX,PB-24-20,zc);
+  mk(Box(43,4,43),M.cap,MN,tilt,MX,PB-24-2,zc);
+  mk(Box(56,4,GZ[1]+10-151),M.alu,'Disk motoru braketi (alüminyum 4 mm), ızgaranın orta enine profilinin altına cıvatalı',tilt,MX,PB-22,(151+GZ[1]+10)/2);
+  mk(new THREE.CylinderGeometry(2.5,2.5,16,12),M.steel,MN,tilt,MX,PB-14,zc);
+  mk(new THREE.CylinderGeometry(7,7,14,24),M.bright,'GT2 kasnak 20 diş (motor)',tilt,MX,PB-13,zc);
+  mk(new THREE.CylinderGeometry(19.8,19.8,14,48),M.bright,'GT2 kasnak 60 diş (disk mili)',tilt,0,PB-13,zc);
+  mk(new THREE.CylinderGeometry(14,14,5,32),M.iron,'Disk mili flanşlı yatağı (KFL08), plakanın altına cıvatalı',tilt,0,PB-2.5,zc);
+  (function(){ const d=-MX, R1o=19.1+.8, R1i=19.1-.7, R2o=6.37+.8, R2i=6.37-.7, f=Math.acos((R1o-R2o)/d);
+    const s=new THREE.Shape(); s.absarc(0,0,R1o,f,2*Math.PI-f,false); s.absarc(d,0,R2o,-f,f,false); s.closePath();
+    const h=new THREE.Path(); h.absarc(d,0,R2i,f,-f,true); h.absarc(0,0,R1i,2*Math.PI-f,f,true); h.closePath(); s.holes.push(h);
+    mk(flatExtrude(s,6),M.rubber,'GT2 kayış 6 mm, 232 mm kapalı',tilt,0,PB-10,zc).rotation.y=Math.PI; })();
+  mk(new THREE.CylinderGeometry(4,4,46,16),M.steel,'Disk mili Ø8',tilt,0,PB-20+23,zc);
+  /* silindir duvar; alt ucundaki iç dudak diskin kenarını örter, arasına bir şey girmez */
+  hopPanel(new THREE.CylinderGeometry(DISC.cyl+1.5,DISC.cyl+1.5,DISC.wallTop-y0,72,1,true),tilt,'sabit silindir duvar (polikarbonat), disk içinde döner')
+    .position.set(0,(DISC.wallTop+y0)/2,zc);
+  mk(annulus(DISC.cyl,DISC.r-6,3),M.hopper,'Top haznesi: duvar dudağı, diskin kenarını 6 mm örter',tilt,0,DISC.top+4,zc);
+  /* yaka: silindirden kare çerçeveye açılır (arkada 45°, yanlarda ve önde daha dik) */
+  (function(){ const N=72, pos=[];
+    const ring=y=>{ const c=collarAt(y), out=[]; for(let i=0;i<=N;i++){ const a=i/N*Math.PI*2; out.push([c.r*Math.sin(a),y,c.zc-c.r*Math.cos(a)]); } return out; };
+    const lo=ring(DISC.wallTop), hi=ring(rim);
+    for(let i=0;i<N;i++) pos.push(...lo[i],...lo[i+1],...hi[i+1],...lo[i],...hi[i+1],...hi[i]);
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals();
+    hopPanel(g,tilt,'yaka: silindirden kare çerçeveye açılır');
+  })();
+  /* yaka ile kare arasındaki köşeler: düz halka plakası ve 45° köşe rampaları */
+  const rs = new THREE.Shape(); rs.moveTo(-xW,-xW); rs.lineTo(xW,-xW); rs.lineTo(xW,xW); rs.lineTo(-xW,xW); rs.closePath();
+  const rh = new THREE.Path(); rh.absarc(0,0,xW,0,Math.PI*2,true); rs.holes.push(rh);
+  hopPanel(flatExtrude(rs,3),tilt,'üst halka plakası').position.set(0,rim,zC);
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>hopPanel(T3([sx*xW,rim,zC+sz*(xW-60)],[sx*(xW-60),rim,zC+sz*xW],[sx*xW,rim+42,zC+sz*xW]),
+    tilt,'köşe rampası 45°, köşedeki topu diske akıtır'));
+  /* kapaklı fırça: PETG kapak deliğin tam üstünde ±30°, duvardan merkeze kadar; giriş ve çıkış kenarında naylon kıl şerit.
+     Kapağın altına yalnız cepteki top sığar; üstündeki yığının ağırlığını kapak taşır, düşen topun arkasından ikinci top gelemez. */
+  (function(){ const N=12, Mr=8, hp=(t,r,y)=>[-r*Math.sin(t),y,zc-r*Math.cos(t)], Tg=[], Bg=[];
+    for(let i=0;i<=N;i++){ const t=-HOOD.a+2*HOOD.a*i/N, yt=hoodTop(t), ro=collarR(t,yt)-1, rb=collarR(t,HOOD.yu)-1;
+      Tg.push([]); Bg.push([]);
+      for(let j=0;j<=Mr;j++){ Tg[i].push(hp(t,HOOD.r0+(ro-HOOD.r0)*j/Mr,yt)); Bg[i].push(hp(t,HOOD.r0+(rb-HOOD.r0)*j/Mr,HOOD.yu)); } }
+    const pos=[], quad=(a,b,c,d)=>pos.push(...a,...b,...c,...a,...c,...d);
+    for(let i=0;i<N;i++) for(let j=0;j<Mr;j++){ quad(Tg[i][j],Tg[i][j+1],Tg[i+1][j+1],Tg[i+1][j]); quad(Bg[i][j],Bg[i+1][j],Bg[i+1][j+1],Bg[i][j+1]); }
+    for(let j=0;j<Mr;j++){ quad(Bg[0][j],Bg[0][j+1],Tg[0][j+1],Tg[0][j]); quad(Bg[N][j],Tg[N][j],Tg[N][j+1],Bg[N][j+1]); }
+    for(let i=0;i<N;i++){ quad(Bg[i][Mr],Bg[i+1][Mr],Tg[i+1][Mr],Tg[i][Mr]); quad(Bg[i][0],Tg[i][0],Tg[i+1][0],Bg[i+1][0]); }
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals();
+    const hm=mk(g,M.petg,'Top haznesi: fırça kapağı (PETG, yakaya cıvatalı), deliğin tam üstünde ±30°; üst üste gelen toplar kapağın üstünde kalır, deliğe yalnız cepteki top iner',tilt);
+    const ridge=new THREE.BufferGeometry(); ridge.setAttribute('position',new THREE.Float32BufferAttribute([...Tg[N/2][0],...Tg[N/2][Mr]],3));
+    hm.add(new THREE.LineSegments(ridge,edgeMat));
+    [-1,1].forEach(s=>{ const t=s*HOOD.a, r1=collarR(t,HOOD.yb)-1, L=r1-HOOD.r0;
+      const bg=new THREE.Group(); bg.position.set(0,0,zc); bg.rotation.y=t; tilt.add(bg);
+      mk(Box(4,HOOD.yu+3-HOOD.yb,L),M.rubber,'Top haznesi: fırça kılı (naylon şerit), kapağın '+(s<0?'giriş kenarında: cepteki topun üstündeki topları sıyırır':'çıkış kenarında: geri dönüşte boş cebe top kaçırmaz')+'; uçları cepteki topun 5 mm üstünde',
+        bg,0,(HOOD.yb+HOOD.yu+3)/2,-(HOOD.r0+r1)/2); });
+  })();
+})();
+/* üst duvarlar menteşeli (menteşeler üst halka plakasının kenarında): önce ön ve arka, sonra yanlar içe katlanır; katlıyken kapak olur */
+const hopWalls = [];
+(function(){
+  const HW=HOP.hw, xW=HOP.xW, dz=(HOP.zF-HOP.zR)/2;
+  const wall=(pos,geo,lip,axis,sign)=>{ const g=new THREE.Group(); g.position.copy(pos); tilt.add(g);
+    hopPanel(geo,g,'katlanır üst duvar'); mk(lip,M.panel,'Top haznesi: katlanır duvar çıtası',g,0,HW,0); hopWalls.push({g,axis,sign}); };
+  const fr=Q([-xW,0,0],[xW,0,0],[xW,HW,0],[-xW,HW,0]);
+  wall(new THREE.Vector3(0,HOP.rim+1,HOP.zR),fr,Box(2*xW,5,5),'x',1);      // arka duvar öne katlanır
+  wall(new THREE.Vector3(0,HOP.rim+3,HOP.zF),fr,Box(2*xW,5,5),'x',-1);     // ön duvar arkaya katlanır
+  [-1,1].forEach(s=>wall(new THREE.Vector3(s*xW,HOP.rim+5,HOP.zC),Q([0,0,-dz],[0,0,dz],[0,HW,dz],[0,HW,-dz]),Box(5,5,2*dz),'z',s));
+})();
+/* haznedeki toplar: disk, koni, fırça kapağı, cepteki toplar, duvar ve yakaya değmeden alttan yukarı dizilir */
+const pileBalls = [];
+(function(){
+  const {rim,xW,zC} = HOP, R=33.5, D=67, top=rim+HOP.hw-4, lim=xW-R, zc=DISC.zc;
+  const placed = pocketBalls.map(b=>[b.position.x,HOP.y0+b.position.y,zc+b.position.z]);
+  /* fırça kapağının yüzey noktaları; bir top merkezinin kapakla çakıştığı yükseklik aralığı (yoksa null) */
+  const hoodPts=[], hp=(t,r,y)=>hoodPts.push([-r*Math.sin(t),y,zc-r*Math.cos(t)]);
+  for(let i=0;i<=24;i++){ const t=-HOOD.a+2*HOOD.a*i/24, yt=hoodTop(t), lv=[[yt,collarR(t,yt)-1],[HOOD.yu,collarR(t,HOOD.yu)-1]];
+    if(i===0||i===24) lv.push([HOOD.yb,collarR(t,HOOD.yb)-1]);
+    lv.forEach(([y,ro])=>{ for(let j=0;j<=16;j++) hp(t,HOOD.r0+(ro-HOOD.r0)*j/16,y); }); }
+  const hoodBand=(x,z)=>{ let lo=1e9, hi=-1e9;
+    hoodPts.forEach(p=>{ const d2=(x-p[0])**2+(z-p[2])**2; if(d2<R*R){ const h=Math.sqrt(R*R-d2); lo=Math.min(lo,p[1]-h); hi=Math.max(hi,p[1]+h); } });
+    return hi>lo ? [lo,hi] : null; };
+  const hitsWall=(x,yc,z)=>{ for(let h=Math.max(HOP.y0,yc-R); h<=Math.min(rim,yc+R); h+=3){
+      const rho=Math.sqrt(Math.max(0,R*R-(h-yc)**2)), c = h<=DISC.wallTop ? {zc, r:DISC.cyl} : collarAt(h);
+      if(Math.hypot(x,z-c.zc)+rho>c.r) return true; } return false; };
+  const cand=[];
+  for(let i=0;i<=16;i++) for(let j=0;j<=16;j++){ const x=-lim+i*lim/8, z=zC-lim+j*lim/8;
+    if(Math.abs(x)+Math.abs(z-zC)>2*xW-60-R*Math.SQRT2) continue;
+    const r1=Math.hypot(x,z-zc), apex=DISC.top+DISC.cone;
+    let y = DISC.top+R;
+    if(r1<R/Math.SQRT2) y=Math.max(y,apex+Math.sqrt(R*R-r1*r1)); else if(r1<DISC.cone+R/Math.SQRT2) y=Math.max(y,apex-r1+R*Math.SQRT2);
+    const hb=hoodBand(x,z);
+    for(;;){ if(hb && y>hb[0] && y<hb[1]) y=hb[1]; else if(y<top && hitsWall(x,y,z)) y+=1.5; else break; }
+    cand.push([x,y,z,hb]);
+  }
+  const restY=(x,y0,z)=>{ let y=y0;
+    placed.forEach(b=>{ const d2=(x-b[0])**2+(z-b[2])**2; if(d2<D*D) y=Math.max(y,b[1]+Math.sqrt(D*D-d2)); });
+    return y; };
+  for(let i=0;i<40;i++){
+    let best=null; cand.forEach(([x,y0,z,hb])=>{ let y=restY(x,y0,z); if(hb && y>hb[0] && y<hb[1]) y=hb[1]; if(!best||y<best[1]-.01) best=[x,y,z]; });
+    if(!best||best[1]+R>top) break;
+    placed.push(best); pileBalls.push(mk(ballGeo,M.ball,'Tenis topu Ø67',tilt,best[0],best[1],best[2]));
+  }
+})();
+let ballsLeft = pileBalls.length;
+const hop = {fold:false, f:0, hid:false};
+/* besleme görünümünde soldaki füme panel ve taşıyıcı plaka gizlenir ki kolon ve itici görünsün */
+let feedOn = false;
+const xInHead = m=>{ let x=0; for(let o=m; o && o!==tilt && o!==pan; o=o.parent) x+=o.position.x; return x; };
+const feedHide = pickables.filter(m=>/Kafa yan paneli|Flywheel taşıyıcı plaka|Tilt aktüatörü|Tilt motoru|aktüatör üst mafsal dikmesi/.test(m.userData.part) && xInHead(m)<0);
+function updatePileVis(){
+  pileBalls.forEach(b=>{ b.visible = !b.userData.gone && !(hop.hid && b.position.y > HOP.rim-33.5+1); });
+}
 
 const muzzle = new THREE.Object3D(); muzzle.position.set(0,BALL_Y,MUZZLE_Z); tilt.add(muzzle);
 const muzzleAhead = new THREE.Object3D(); muzzleAhead.position.set(0,BALL_Y,MUZZLE_Z+1); tilt.add(muzzleAhead);
@@ -1644,26 +1864,15 @@ function setHandle(e){  // e: 0 collapsed .. 1 extended
 }
 setHandle(0);
 
-/* --- cradle: skirt (same outline as base) + two fins, one white piece that turns with pan --- */
+/* --- cradle: skirt (same outline as base), one white piece that turns with pan. Yan kanatlar yok: tilt aktüatörleri kafanın içinde --- */
 sk(rbox(452,26,352,46,8),SK.white,pan,0,175,0);
 sk(rbox(296,24,282,28,7),SK.white,pan,0,198,34);
 sk(rbox(266,2,236,18,.8),SK.graph,pan,0,211,30);
-(function(){
-  const sh=new THREE.Shape();
-  sh.moveTo(-144,188); sh.lineTo(-144,214); sh.quadraticCurveTo(-144,236,-122,236); sh.lineTo(-62,236);
-  sh.quadraticCurveTo(-8,236,-8,302); sh.lineTo(-8,468); sh.quadraticCurveTo(-8,512,36,512);
-  sh.lineTo(64,512); sh.quadraticCurveTo(108,512,108,468); sh.lineTo(108,188); sh.closePath();
-  const g=new THREE.ExtrudeGeometry(sh,{depth:44,bevelEnabled:true,bevelSize:6,bevelThickness:6,bevelSegments:5,curveSegments:28});
-  g.rotateY(-Math.PI/2); g.computeVertexNormals(); g.computeBoundingBox();
-  const bb=g.boundingBox;
-  const gr=g.clone(); gr.translate(226-bb.max.x,0,0);
-  const gl=g.clone(); gl.translate(-226-bb.min.x,0,0);
-  sk(gr,SK.white,pan); sk(gl,SK.white,pan);
-})();
 
-/* --- head: soft white pod with a dark glass visor; at 0° it sits on the cradle seat --- */
-sk(rboxC(334,500,308,{fr:58,fl:58,rr:58,rl:58},24),SK.white,tilt,0,258,147);
-sk(rboxC(336,316,82,{fr:59,fl:59,rr:2,rl:2},24),SK.visor,tilt,0,165,262);
+/* --- head: soft white pod with a dark glass visor; at 0° it sits on the cradle seat. Yan bölmelerle gövde kadar geniş --- */
+const HEAD_W = 2*(HXO+10)+14;
+sk(rboxC(HEAD_W,326,308,{fr:58,fl:58,rr:58,rl:58},24),SK.white,tilt,0,171,147);
+sk(rboxC(HEAD_W+2,316,82,{fr:59,fl:59,rr:2,rl:2},24),SK.visor,tilt,0,165,262);
 const bore = new THREE.Mesh(new THREE.CircleGeometry(44,64), new THREE.MeshBasicMaterial({color:0x040506}));
 bore.position.set(0,BALL_Y,303.4); tilt.add(bore); skinParts.push(bore);
 const ringG = new THREE.TorusGeometry(50,4.5,20,80); const ledBar = sk(ringG,SK.glow,tilt,0,BALL_Y,303.6);
@@ -1673,53 +1882,18 @@ const screenTex = canvasTex(640,360,drawScreen); texes.push(screenTex);
 const screen = new THREE.Mesh(new THREE.PlaneGeometry(168,94), new THREE.MeshBasicMaterial({map:screenTex,toneMapped:false}));
 screen.position.set(0,212,-10.8); screen.rotation.y=Math.PI; tilt.add(screen); skinParts.push(screen);
 decal(logo(true),64,12.5,tilt,0,272,-10.9,Math.PI);
-/* ball spiral: clear helical track, 15 balls, runs down into the head and ends above the feeder */
-const binMat = new THREE.MeshPhysicalMaterial({color:0x9fb3c2,roughness:.04,metalness:0,transparent:true,opacity:.3,clearcoat:1,depthWrite:false,side:THREE.DoubleSide});
-const SP = {R:95, ax:0, az:150, yb:364, pitch:84, turns:1.0};
-const helix = phi => new THREE.Vector3(SP.ax + SP.R*Math.sin(phi), SP.yb + SP.pitch*phi/(2*Math.PI), SP.az - SP.R*Math.cos(phi));
-const spiralCurve = (function(){
-  const phiMax = SP.turns*2*Math.PI, phi0 = 0.5, pts = [];
-  const Q = helix(phiMax), T = new THREE.Vector3(SP.R*Math.cos(phiMax), SP.pitch/(2*Math.PI), SP.R*Math.sin(phiMax)).normalize();
-  pts.push(Q.clone().addScaledVector(T,30).add(new THREE.Vector3(0,14,0)));     // inlet, behind the rear loading door
-  pts.push(Q.clone().addScaledVector(T,22).add(new THREE.Vector3(0,5,0)));
-  for(let i=0;i<=60;i++){ const ph = phiMax - (phiMax-phi0)*i/60; pts.push(helix(ph)); }
-  const E = helix(phi0);
-  pts.push(new THREE.Vector3(E.x*0.45, E.y-14, E.z-6));
-  pts.push(new THREE.Vector3(0, E.y-34, 72));
-  pts.push(new THREE.Vector3(0, 300, 70));                                      // drops through the head top into the feeder tube
-  return new THREE.CatmullRomCurve3(pts,false,'centripetal');
+/* hazne çevresi: beyaz etek kafanın üstüne oturur, içinde füme huni; logo eteğin önünde */
+(function(){
+  const rr=(w,d,r,cz=0)=>{ const p=new THREE.Shape(), x=-w/2, z=cz-d/2;
+    p.moveTo(x+r,z); p.lineTo(x+w-r,z); p.absarc(x+w-r,z+r,r,-Math.PI/2,0,false);
+    p.lineTo(x+w,z+d-r); p.absarc(x+w-r,z+d-r,r,0,Math.PI/2,false);
+    p.lineTo(x+r,z+d); p.absarc(x+r,z+d-r,r,Math.PI/2,Math.PI,false);
+    p.lineTo(x,z+r); p.absarc(x+r,z+r,r,Math.PI,Math.PI*1.5,false); return p; };
+  const w=2*HOP.xW, d=HOP.zF-HOP.zR, sh=rr(w+14,d+14,24);
+  sh.holes.push(new THREE.Path(rr(w+3,d+3,6).getPoints(24).reverse()));
+  sk(flatExtrude(sh,HOP.rim-328),SK.white,tilt,0,HOP.rim,HOP.zC);
+  decal(logo(false),150,29,tilt,0,384,HOP.zC+d/2+7.4,0);
 })();
-sk(new THREE.TubeGeometry(spiralCurve,420,38,24,false),binMat,tilt).castShadow=false;
-/* two thin guide rails along the track so the spiral reads clearly */
-(function(){ const N=260, below=[], outer=[];
-  for(let i=0;i<=N;i++){ const u=i/N, P=spiralCurve.getPointAt(u);
-    below.push(P.clone().add(new THREE.Vector3(0,-39,0)));
-    const r=new THREE.Vector3(P.x-SP.ax,0,P.z-SP.az); const d=r.length();
-    outer.push(d>40 ? P.clone().add(r.multiplyScalar(39/d)) : P.clone().add(new THREE.Vector3(0,0,-39)));
-  }
-  [below,outer].forEach(pts=>sk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),400,3,8,false),SK.graph,tilt));
-})();
-/* centre column, spokes and base disc */
-sk(CylY(24,140,32),SK.graph,tilt,SP.ax,322+70,SP.az);
-for(let k=0;k<3;k++){
-  const ph = 0.9 + k*(SP.turns*2*Math.PI-1.4)/2, P = helix(ph);
-  const dx=P.x-SP.ax, dz=P.z-SP.az, L=Math.hypot(dx,dz)-36-24;
-  const sp=sk(Box(L,6,10),SK.graph,tilt,SP.ax+dx*(24+L/2)/Math.hypot(dx,dz),P.y,SP.az+dz*(24+L/2)/Math.hypot(dx,dz));
-  sp.rotation.y = -Math.atan2(dz,dx);
-}
-/* spiral is fully inside the white body; balls are loaded through a flush door on the rear, above the screen */
-const doorWhite = new THREE.MeshPhysicalMaterial({color:0xe6e8ea,roughness:.5,clearcoat:.2});
-sk(rboxZ(124,72,1.6,14,.6),doorWhite,tilt,0,432,-7.8);
-/* front logo on the white area above the visor */
-decal(logo(false),190,37,tilt,0,412,301.4,0);
-sk(rboxZ(34,4,1.2,2,.5),SK.accent,tilt,0,402,-8.7);
-/* 15 balls queued from the bottom of the track upward */
-const binBalls = []; const ballGeo = new THREE.SphereGeometry(33.5,28,18);
-(function(){ const L = spiralCurve.getLength();
-  for(let k=0;k<10;k++){ const u = 1 - (60 + 69*k)/L; const m=new THREE.Mesh(ballGeo,M.ball); m.castShadow=true;
-    m.position.copy(spiralCurve.getPointAt(Math.max(0,u))); tilt.add(m); skinParts.push(m); binBalls.push(m); }
-})();
-let ballsLeft = binBalls.length;
 /* vision camera in the visor, aligned with the barrel */
 sk(CylZ(16,5,40),SK.graph,tilt,0,262,304);
 const lens = new THREE.Mesh(new THREE.CircleGeometry(8.5,40), new THREE.MeshPhysicalMaterial({color:0x10203a,roughness:.05,metalness:.3,clearcoat:1}));
@@ -1749,7 +1923,7 @@ function drawScreen(x,w,h){
   if(T.transport){
     x.fillStyle='#d9f24c'; x.font=D(78); x.fillText('TAŞIMA MODU',24,180);
     x.fillStyle='#9aa5ae'; x.font=F(500,24);
-    x.fillText('Kafa park konumunda · motorlar kilitli',24,226);
+    x.fillText('Kafa park konumunda · hazne katlı',24,226);
     x.fillText('Kolu indirince atışa hazır',24,262);
     return;
   }
@@ -1779,8 +1953,9 @@ function applySkin(){
   const show = skinOn && !gearOnSafe();
   skinParts.forEach(m=>{ m.visible = show && !m.userData.gone; });
   /* everything mechanical lives inside the shell: hide it, except feet and the balls seen through the lid */
-  pickables.forEach(m=>{ if(!/ayak|Tenis topu|magazin/i.test(m.userData.part||'')) m.visible = !show; });
+  pickables.forEach(m=>{ if(!/ayak|Tenis topu|haznesi|Tilt aktüatörü: (krom|alt mafsal)/i.test(m.userData.part||'')) m.visible = !show; });
   baseSkins.forEach(m=>{ m.visible = !show && !gearOnSafe(); });
+  if(feedOn) feedHide.forEach(m=>{ m.visible = false; });
   if(!gearOnSafe()) platPlate.material = show ? SK.graph : M.plate;
 }
 function gearOnSafe(){ try { return gearOn; } catch(e){ return false; } }
@@ -1800,17 +1975,20 @@ const st = {pan:0, tilt:0, speed:22, spin:true};
 const cur = {pan:0, tilt:0};
 const deg = Math.PI/180;
 
-function sliderLocalZ(th){ return (D_ARM + Y0*Math.sin(th))/Math.cos(th); }
-function nutY(th){ return PIV.y + Y0*Math.cos(th) + sliderLocalZ(th)*Math.sin(th); }
-const NUT0 = nutY(0);
+/* aktüatör, kafa θ kadar kalkınca: alt mafsalın kafaya göre yeri, eksen açısı (kafada), boyu ve menteşeye kaldıraç kolu */
+function actPose(th){
+  const ly = ACT.q*Math.cos(th) - D_ARM*Math.sin(th), lz = ACT.q*Math.sin(th) + D_ARM*Math.cos(th);
+  const dy = ly-ACT.top, dz = lz-D_ARM, L = Math.hypot(dy,dz);
+  return {phi:Math.atan2(-dz,-dy), L, arm:Math.abs(ACT.top*dz-D_ARM*dy)/L};
+}
+const ACT_L0 = actPose(0).L;
 function applyPose(){
   const th = cur.tilt*deg;
   pan.rotation.y = -cur.pan*deg;
   pinGroup.rotation.y = -cur.pan*deg*7.5;
   tilt.rotation.x = -th;
-  const ny = nutY(th);
-  nuts.forEach(n=>{ n.position.y = ny; });
-  sliders.forEach(sg=>{ sg.position.z = sliderLocalZ(th); });
+  const a = actPose(th);
+  acts.forEach(o=>{ o.g.rotation.x = a.phi; o.rod.position.y = -a.L; });
 }
 
 const $ = id => document.getElementById(id);
@@ -1842,9 +2020,9 @@ function updateTrajectory(){
 }
 function updateReadouts(){
   const th = st.tilt*deg;
-  const travel = nutY(th)-NUT0;
+  const a = actPose(th), travel = a.L-ACT_L0;
   $('rL').textContent = travel.toFixed(1)+' mm';
-  $('rR').textContent = sliderLocalZ(th).toFixed(1)+' mm';
+  $('rR').textContent = a.arm.toFixed(1)+' mm';
   $('rTs').textContent = Math.round(travel/8*200*4).toLocaleString('tr-TR');
   $('rPs').textContent = Math.round(st.pan/(1.8/7.5/8)).toLocaleString('tr-TR');
 }
@@ -1865,17 +2043,129 @@ $('home').addEventListener('click',()=>{
 });
 
 const shots = [];
-$('fire').addEventListener('click',()=>{
-  if(tr.on || tr.ang<-0.5 || tr.ext>0.02) return;
-  if(ballsLeft===0){ binBalls.forEach(b=>{ b.userData.gone=false; b.visible=skinOn; }); ballsLeft=binBalls.length; refreshScreen(); return; }
-  ballsLeft--; binBalls[ballsLeft].visible=false; binBalls[ballsLeft].userData.gone=true; refreshScreen();
+function launch(){
   const {p0,vel} = updateTrajectory();
   const m = new THREE.Mesh(new THREE.SphereGeometry(33.5,24,16), M.ball);
   m.position.copy(p0); scene.add(m);
   shots.push({m,v:vel.clone(),rest:0});
-});
-
-/* camera views */
+}
+/* besleme çevrimi: it (top tekerlere gider, blok üstü kolonu kapatır) -> geri çek -> otur (0,2 s). Kolonda hep tek top var.
+   Top tekerlere girince hazne diski bir çevrim yapar (step motor, diskte 30 d/dk): 45° ileri, cep deliğin üstünde 0,15 s bekler
+   ve topu kolona bırakır, 65° ileri, 20° geri; net 90°, yani tam bir cep. Atış yoksa disk dönmez, kolona fazladan top gelmez.
+   Disk dönerken atış beklenir. İticinin önünde top yoksa itici çalışmaz, disk bir cep daha döner. */
+const feed = {phase:'idle', t:0, col:COL_MAX, y:BALL_Y, v:0, drop:null};
+const FD = {push:.3, retract:.28, settle:.2};
+const TAU = Math.PI*2, REFILL_A = 60*Math.PI/180;   // boş cep fırça kapağından (30°) çıkınca yığından dolar
+const DEG = Math.PI/180;
+const disc = {base:0, ang:0, f:null, req:0,
+  prof:[{da:45*DEG,t:.25},{da:0,t:.15},{da:65*DEG,t:.36},{da:-20*DEG,t:.11}]};   // adım, süre (s)
+disc.T = disc.prof.reduce((s,p)=>s+p.t,0);
+const SM = v=>{ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); };
+function setSlide(d){
+  slide.position.z = d;
+  armG.rotation.x = Math.asin(Math.max(-1,Math.min(1,(d-STROKE/2)/ARM.r)));
+}
+setSlide(0);
+/* sıradaki topun bloğun R6 kenarına ya da üstüne oturduğu merkez yüksekliği; kenar topun altında değilse -1e9 */
+function edgeY(d){
+  const c = BALL_REST_Z-(FACE0+d-6), R = 33.5+6;
+  return c<=0 ? BLOCK_TOP+33.5 : c<R ? BLOCK_TOP-6+Math.sqrt(R*R-c*c) : -1e9;
+}
+function fallTo(dt,tgt){   // kolondaki toplar desteği çekilince yerçekimiyle iner
+  if(feed.y>tgt){ feed.v += 9810*dt; feed.y = Math.max(tgt, feed.y-feed.v*dt); } else { feed.y=tgt; feed.v=0; }
+}
+function takeFromPile(){
+  let top=null; pileBalls.forEach(b=>{ if(!b.userData.gone && (!top || b.position.y>top.position.y)) top=b; });
+  if(!top) return false; top.userData.gone=true; top.visible=false; ballsLeft--; return true;
+}
+/* kolondaki toplar colBalls[i0..col-1] üst üste, en alttaki y'de; cepten düşen top yerine inene kadar kendi yüksekliğinde */
+function stackFrom(i0,y){
+  for(let i=i0;i<COL_MAX;i++){ const b=colBalls[i]; b.visible = i<feed.col; b.position.set(0,y+67*(i-i0),BALL_REST_Z);
+    const d=feed.drop; if(d && d.b===b){ if(d.y>b.position.y) b.position.y=d.y; else feed.drop=null; } }
+}
+function updateDrop(dt){ const d=feed.drop; if(d){ d.v += 9810*dt; d.y -= d.v*dt; } }
+/* disk çevrimi f (0..1): prof adımları sırayla, her adım yumuşak kalkış/duruşla. Deliğin üstüne gelen dolu cep topunu kolona bırakır,
+   deliği geçen boş cep fırça kapağından çıkınca yığının altından geçerken dolar */
+function discAngle(f){
+  let t=f*disc.T, a=0;
+  for(const p of disc.prof){ if(t<=p.t){ a+=p.da*SM(t/p.t); break; } a+=p.da; t-=p.t; }
+  return a;
+}
+function turnDisc(f){
+  const a1 = disc.base + discAngle(f);
+  DISC.pockets.forEach((p,k)=>{
+    const b=pocketBalls[k], p0=p+disc.ang, p1=p+a1;
+    const cross = t=>Math.floor((p1-t)/TAU)>Math.floor((p0-t)/TAU);
+    if(cross(-1e-3) && b.userData.full && feed.col<COL_MAX){
+      b.userData.full=false; b.visible=false;
+      const nb=colBalls[feed.col]; feed.col++; nb.visible=true; nb.position.set(0,POCKET_Y,BALL_REST_Z);
+      feed.drop={b:nb, y:POCKET_Y, v:0};
+    }
+    if(cross(REFILL_A) && !b.userData.full && takeFromPile()){ b.userData.full=true; b.visible=true; }
+  });
+  disc.ang = a1; discG.rotation.y = a1;
+}
+function stepDisc(dt){
+  if(disc.f===null){
+    if(disc.req<1 || tr.on || hop.fold || !(ballsLeft>0 || pocketBalls.some(b=>b.userData.full))) return;
+    disc.req--; disc.f = 0;
+  }
+  disc.f = Math.min(1, disc.f + (reduce ? 1 : dt/disc.T));
+  turnDisc(disc.f);
+  if(disc.f>=1){ disc.base = disc.ang; disc.f = null; refreshScreen(); }
+}
+function refillFeed(){
+  pileBalls.forEach(b=>{ b.userData.gone=false; }); ballsLeft=pileBalls.length; updatePileVis();
+  pocketBalls.forEach(b=>{ b.userData.full=true; b.visible=true; });
+  feed.col=COL_MAX; feed.y=BALL_Y; feed.v=0; feed.drop=null; disc.req=0; stackFrom(0,BALL_Y); refreshScreen();
+}
+function startFeed(){
+  if(feed.drop || disc.f!==null || disc.req>0) return;   // disk dönerken ya da top düşerken atış beklenir
+  if(feed.col===0){   // iticinin önünde top yok: itici çalışmaz, disk bir cep daha döner; hazne de bittiyse demo için doldur
+    if(ballsLeft===0 && !pocketBalls.some(b=>b.userData.full)) refillFeed(); else disc.req=1;
+    return;
+  }
+  feed.phase='push'; feed.t=0;
+}
+function stepFeed(dt){
+  updateDrop(dt);
+  if(feed.phase!=='idle'){
+    feed.t += reduce ? 1e3 : dt;
+    const u=Math.min(1,feed.t/FD[feed.phase]), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    if(feed.phase==='push'){
+      /* blok ilk 8,5 mm boşta gelir; sıradaki top önce itilen topun üstünde, sonra bloğun R6 kenarında, en son blok üstünde durur */
+      const d=e*STROKE, db=Math.max(0,d-FREE); setSlide(d);
+      colBalls[0].position.z = BALL_REST_Z + db;
+      const onBall = db<67 ? BALL_Y+Math.sqrt(67*67-db*db) : -1e9;
+      feed.y = feed.col>1 ? Math.max(onBall, edgeY(d)) : BALL_Y; feed.v = 0; stackFrom(1, feed.y);
+      if(u>=1){   // top tekerlere girdi; kolon boşaldı, disk bir cep döner ve yeni topu bırakır
+        const fired=colBalls.shift(); fired.visible=false; colBalls.push(fired); feed.col--;
+        launch(); disc.req=1; feed.phase='retract'; feed.t=0;
+      }
+    } else if(feed.phase==='retract'){
+      const d=(1-e)*STROKE; setSlide(d);
+      fallTo(dt, Math.max(BALL_Y, edgeY(d))); stackFrom(0, feed.y);
+      if(u>=1){ setSlide(0); feed.phase='settle'; feed.t=0; }
+    } else {
+      fallTo(dt, BALL_Y); stackFrom(0, feed.y);
+      if(u>=1){ refreshScreen(); feed.phase='idle'; feed.t=0; }
+    }
+  } else if(feed.drop) stackFrom(0, feed.y);
+  const tgt = (feed.phase==='push' && colBalls[0].position.z>BALL_REST_Z+20) ? 78*deg : 0;
+  detG.rotation.x += (tgt-detG.rotation.x)*(reduce?1:Math.min(1,dt*30));
+}
+function stepHopper(dt){
+  const r = reduce ? 1 : dt*1.1;
+  hop.f = hop.fold ? Math.min(1,hop.f+r) : Math.max(0,hop.f-r);
+  const sm=v=>{ v=Math.max(0,Math.min(1,v)); return v*v*(3-2*v); };
+  const e1=sm(hop.f*2), e2=sm(hop.f*2-1);
+  hopWalls.forEach(w=>{ if(w.axis==='x') w.g.rotation.x = w.sign*e1*Math.PI/2; else w.g.rotation.z = w.sign*e2*Math.PI/2; });
+  const hid = hop.f>0.04; if(hid!==hop.hid){ hop.hid=hid; updatePileVis(); }
+}
+$('fire').addEventListener('click',()=>{
+  if(tr.on || tr.ang<-0.5 || tr.ext>0.02 || hop.fold || feed.phase!=='idle') return;
+  startFeed();
+});/* camera views */
 const TARGET = new THREE.Vector3(0,370,0);
 const VIEW_T = {battery:new THREE.Vector3(-180,160,20)};
 const VIEWS = {
@@ -1906,11 +2196,28 @@ $('gearBtn').addEventListener('click',()=>setGear(!gearOn));
   const dock=$('dock'), btns=dock.querySelector('.dock-btns');
   ['pan','tilt','speed'].forEach(id=>dock.insertBefore($(id).closest('.ctrl'),btns));
   const mkBtn=(id,label,pressed)=>{ const b=document.createElement('button'); b.className='btn'; b.id=id; b.textContent=label; b.setAttribute('aria-pressed',String(pressed)); return b; };
-  btns.append($('fire'),$('spin'),mkBtn('skinBtn','Kaplama',true),mkBtn('trBtn','Taşıma kolu',false),mkBtn('battBtn','Akü çekmecesi',false),$('gearBtn'));
+  const feedBtn=document.createElement('button'); feedBtn.className='chip'; feedBtn.id='feedBtn'; feedBtn.textContent='Besleme'; feedBtn.setAttribute('aria-pressed','false');
+  btns.append($('fire'),$('spin'),mkBtn('skinBtn','Kaplama',true),mkBtn('hopBtn','Hazne katla',false),mkBtn('trBtn','Taşıma kolu',false),mkBtn('battBtn','Akü çekmecesi',false),$('gearBtn'),feedBtn);
 })();
+function setHopFold(on){ hop.fold=on; $('hopBtn').setAttribute('aria-pressed',String(on)); $('fire').disabled = tr.on || on; }
+$('hopBtn').addEventListener('click',()=>{ if(!tr.on) setHopFold(!hop.fold); });
+/* besleme yakın görünümü: kaplama kapanır, sol panel gizlenir, kamera kafanın sol yanından kolona ve iticiye bakar */
+function setFeedView(on){
+  feedOn = on; $('feedBtn').setAttribute('aria-pressed',String(on));
+  if(on){
+    if(gearOn) setGear(false);
+    skinOn=false; $('skinBtn').setAttribute('aria-pressed','false');
+    controls.autoRotate=false; scene.updateMatrixWorld(true);
+    controls.target.copy(tilt.localToWorld(new THREE.Vector3(0,215,125)));
+    camera.position.copy(tilt.localToWorld(new THREE.Vector3(-1000,470,-60)));
+    controls.update();
+  }
+  applySkin();
+}
+$('feedBtn').addEventListener('click',()=>setFeedView(!feedOn));
 $('pan').addEventListener('pointerdown',()=>{ if(gearOn){ gearOn=false; $('gearBtn').setAttribute('aria-pressed','false'); setGear(false); } });
 $('battBtn').addEventListener('click',e=>{ batt.open=!batt.open; e.currentTarget.setAttribute('aria-pressed',String(batt.open)); if(batt.open && !skinOn){ skinOn=true; $('skinBtn').setAttribute('aria-pressed','true'); applySkin(); } if(batt.open) setView('battery'); });
-$('skinBtn').addEventListener('click',e=>{ skinOn=!skinOn; e.currentTarget.setAttribute('aria-pressed',String(skinOn)); if(gearOn) setGear(false); applySkin(); });
+$('skinBtn').addEventListener('click',e=>{ skinOn=!skinOn; e.currentTarget.setAttribute('aria-pressed',String(skinOn)); if(gearOn) setGear(false); if(skinOn && feedOn){ feedOn=false; $('feedBtn').setAttribute('aria-pressed','false'); } applySkin(); });
 $('trBtn').addEventListener('click',e=>{
   tr.on = !tr.on; e.currentTarget.setAttribute('aria-pressed',String(tr.on));
   if(tr.on){
@@ -1918,7 +2225,8 @@ $('trBtn').addEventListener('click',e=>{
     [['pan',0],['tilt',0]].forEach(([id,v])=>{ $(id).value=v; $(id).dispatchEvent(new Event('input')); });
     st.spin=false; $('spin').setAttribute('aria-pressed','false');
   }
-  ['pan','tilt','fire'].forEach(id=>{ $(id).disabled = tr.on; });
+  ['pan','tilt','hopBtn'].forEach(id=>{ $(id).disabled = tr.on; });
+  setHopFold(tr.on);
   refreshScreen();
 });
 window.__acevReady = true; applySkin(); refreshScreen();
@@ -1945,15 +2253,16 @@ renderer.domElement.addEventListener('pointerleave',()=>{ if(!down) tip.hidden=t
 
 /* ---------- parts legend ---------- */
 const LEGEND = [
-  [M.alu,'Sigma profil 20x20, siyah eloksal','Gövde, kare kafa çerçevesi, iki tilt kulesi'],
+  [M.alu,'Sigma profil 20x20, siyah eloksal','Gövde, kafa çerçevesi, iki yan aktüatör bölmesi ve hazne ızgarası'],
   [M.bright,'Pan yatağı','Ø25 boru mil, gövdede aralıklı iki 6005-2RS rulman'],
-  [M.petg,'3B baskı parçalar (PETG)','120 dişli iç halka, somun blokları, kayar mafsal blokları, besleme çarkı'],
-  [M.steel,'Çelik parçalar','Pinyon, arka menteşe kulakları, mafsal pimleri, motor braketleri'],
-  [M.iron,'KP08 yatak (4x)','İkisi arka menteşede, ikisi vidaların alt ucunda'],
-  [M.motor,'Step motorlar (NEMA 17)','Pan 1, tilt 2 (sabit, eş zamanlı), besleme 1'],
-  [M.screw,'T8x8 trapez vida (2x)','Dikey, kafanın iki yanında, menteşenin 150 mm önünde'],
-  [M.rubber,'Çift flywheel Ø100','Üst ve alt teker; 775 motorlar çerçevenin içinde'],
-  [M.acrylic,'Top magazini','Kafa çerçevesinin içinde, alçak; yıldız çarkla tek tek besler'],
+  [M.petg,'3B baskı parçalar (PETG)','İtici blok, hazne fırça kapağı, 120 dişli iç halka, aktüatör üst mafsal blokları'],
+  [M.steel,'Çelik parçalar','Pinyon, arka menteşe kulakları, mafsal pimleri, motor braketleri, servo kolu, yaylı dil'],
+  [M.iron,'KP08 yatak (2x)','Arka menteşede, kafanın yan bölmelerinde'],
+  [M.motor,'Step motorlar (NEMA 17) ve servo','Pan 1, tilt 2 (aktüatörlerin üstünde, kafayla döner, eş zamanlı), hazne diski 1 (3:1 kayışla, her atışta bir cep); itici MG996R servo; 1 IR sensör'],
+  [M.screw,'T8x8 trapez vida (2x)','Aktüatörlerin içinde, kafanın yan bölmelerinde; anti-backlash somun krom mili iter'],
+  [M.rubber,'Çift flywheel Ø100','Üst ve alt teker; 775 motorlar çerçevenin içinde. Kauçuk: fırça kılları ve GT2 kayış'],
+  [M.acrylic,'Top kolonu','Şeffaf polikarbonat, iç 76x76 mm; içinde tek top bekler, altta düşen topu frenleyen fırça; ön duvarın alt ağzı 45° açılır'],
+  [M.hopper,'Katlanır hazne','Füme polikarbonat; tabanda 4 cepli döner disk, orta koni, deliğin üstünde kapaklı fırça, silindir duvar ve yaka; '+(pileBalls.length+pocketBalls.length)+' top; üst duvarlar içe katlanır'],
   [M.smoke,'Füme akrilik paneller','Gövde ve kafa yanları, içi görünür kalır'],
   [M.batt,'Akü','12 V, şalter + 30 A sigorta ile kesilir'],
   [M.abs,'Elektronik kutusu','ESP32, sürücüler, regülatörler, seviye çevirici'],
@@ -2030,6 +2339,7 @@ function frame(now){
     SK.glow.color.setHex(on ? 0xd9f24c : 0x56602a);
   }
   applyPose(); updateTrajectory();
+  stepHopper(dt); stepDisc(dt); stepFeed(dt);
   if(st.spin && !reduce){
     const w = st.speed*0.9*dt;
     wheels[0].rotation.x += w; wheels[1].rotation.x -= w;
