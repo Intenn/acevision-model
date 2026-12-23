@@ -30,6 +30,7 @@ body{background:var(--scene);color:var(--ink);font-family:var(--f-body);font-siz
 .dock{position:absolute;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));margin:0 auto;max-width:980px;box-sizing:border-box;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px}
 .ctrl{min-width:0}
 .ctrl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:500;font-size:12.5px;white-space:nowrap}
+.ctrl small{color:var(--muted);font-weight:400;font-size:11.5px;margin-left:4px}
 .ctrl output{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
 .btns{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
@@ -37,7 +38,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
 .btn.go,.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .btn:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .btn:disabled,input:disabled{opacity:.45;cursor:not-allowed}
-@media (max-width:560px){.dock{gap:6px 10px;padding:8px 10px}.ctrl label{font-size:11.5px;gap:4px}.btn{font-size:13.5px;padding:6px 9px}}
+@media (max-width:560px){.ctrl small{display:none}.dock{gap:6px 10px;padding:8px 10px}.ctrl label{font-size:11.5px;gap:4px}.btn{font-size:13.5px;padding:6px 9px}}
 </style>
 </head>
 <body>
@@ -45,7 +46,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
   <div class="load" id="load">Model yükleniyor</div>
   <div class="dock" id="dock">
     <div class="ctrl"><label for="pan">Pan <output id="panOut"></output></label><input type="range" id="pan" min="-25" max="25" step="0.5" value="0"></div>
-    <div class="ctrl"><label for="tilt">Tilt <output id="tiltOut"></output></label><input type="range" id="tilt" min="0" max="50" step="0.5" value="0"></div>
+    <div class="ctrl"><label for="tilt"><span>Tilt<small> en çok 35°</small></span> <output id="tiltOut"></output></label><input type="range" id="tilt" min="0" max="35" step="0.5" value="0"></div>
     <div class="ctrl"><label for="speed">Top hızı <output id="speedOut"></output></label><input type="range" id="speed" min="10" max="30" step="0.5" value="22"></div>
     <div class="btns">
       <button class="btn go" id="fire">Atış</button><button class="btn" id="spin">Flywheel</button><button class="btn" id="skinBtn">Kaplama</button><button class="btn" id="hopBtn">Hazne katla</button><button class="btn" id="trBtn">Taşıma kolu</button><button class="btn" id="battBtn">Akü</button><button class="btn" id="gearBtn">Pan dişlisi</button><button class="btn" id="feedBtn">Besleme</button>
@@ -1182,6 +1183,7 @@ function pose(){
 }
 const REST={y:0,z:0}, ball={y:0,z:0,on:true};
 /* ---------- atış çizgisi (hava direnci yok) ---------- */
+const TILT_MAX=35;   /* yazılım sınırı; mekanik sınır 50° */
 const st={pan:0,tilt:0,speed:22,spin:true}, G=9.81, N=60;
 const trGeo=new THREE.BufferGeometry(); trGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
 const trMat=new THREE.LineDashedMaterial({color:0x2a5f9e,dashSize:60,gapSize:40}), trLine=new THREE.Line(trGeo,trMat); trLine.frustumCulled=false; scene.add(trLine);
@@ -1237,7 +1239,7 @@ $('load').remove();
 let last=performance.now();
 function tick(dt){
   const k=reduce?1:1-Math.exp(-dt*6), to=(v,t,s)=>v<t?Math.min(t,v+s):Math.max(t,v-s);
-  S.pan+=(st.pan-S.pan)*k; S.tilt+=(st.tilt-S.tilt)*k; S.fold=to(S.fold,foldOn?1:0,reduce?1:dt*.9); S.batt=to(S.batt,battOn?1:0,reduce?1:dt*.9);
+  S.pan+=(st.pan-S.pan)*k; S.tilt+=(Math.min(TILT_MAX,st.tilt)-S.tilt)*k; S.fold=to(S.fold,foldOn?1:0,reduce?1:dt*.9); S.batt=to(S.batt,battOn?1:0,reduce?1:dt*.9);
   S.lean=to(S.lean,trOn&&Math.abs(S.tilt)<.5?-16:0,reduce?16:dt*24); if(st.spin&&!reduce) S.fw=(S.fw+st.speed*55*dt)%360;
   step(dt); nodes.ball.visible=ball.on; pose(); traj(); trLine.visible=land.visible=!trOn&&!gearOn&&!battOn;
   for(let i=shots.length-1;i>=0;i--){ const s=shots[i], q=dt*.3; if(!s.rest){ s.v.y-=G*1000*q; s.m.position.addScaledVector(s.v,q); if(s.m.position.y<=GY+33.5){ s.m.position.y=GY+33.5; s.rest=1e-4; } } else if((s.rest+=dt)>1.6){ scene.remove(s.m); s.m.geometry.dispose(); shots.splice(i,1); } }
