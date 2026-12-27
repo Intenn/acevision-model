@@ -1,7 +1,7 @@
 # acevision-model
 
-AceVision tenis topu atıcısının 3B modeli, sürüm Hanifi v1 (24.12.2026). CAD montajındaki 819 parçadan üretildi. Tilt yazılımda 35° ile sınırlı, üst switch 37°. İtici: ofsetli krank-biyel (krank 55, biyel 55, kaçıklık 30 mm).
+3D model of the AceVision tennis ball training machine, version Hanifi v1 (27.12.2026). Built from the 826 parts of the CAD assembly. Pan gears 20:100, tilt limited to 35° in software (upper switch 37°), pusher driven by an offset slider-crank (crank 55, rod 55, offset 30 mm).
 
 https://raw.githack.com/Intenn/acevision-model/main/index.html
 
-Önceki sürüm (Revizyon E) commit geçmişinde.
+Older versions are in the commit history.
